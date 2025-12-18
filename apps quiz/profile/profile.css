@@ -1,0 +1,64 @@
+/* ===============================
+   STYLE BAWAAN (TETAP)
+================================ */
+.profile-card {
+    background: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.avatar {
+    width: 100px;
+    height: 100px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 20px;
+}
+
+/* ===============================
+   CSS BARU – LIST KELOMPOK
+================================ */
+.team-list {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.member-item {
+    display: flex;
+    justify-content: space-between; /* Nama di kiri, NIM di kanan */
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s ease;
+}
+
+.member-item:last-child {
+    border-bottom: none;
+}
+
+.member-item:hover {
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+
+.member-name {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+
+.member-nim {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 14px;
+    background: #eef;
+    padding: 5px 10px;
+    border-radius: 15px;
+}

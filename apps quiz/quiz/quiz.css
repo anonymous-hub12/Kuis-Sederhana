@@ -1,0 +1,10 @@
+.quiz-header { display: flex; justify-content: space-between; padding: 15px; background: white; border-radius: 10px; font-weight: bold; margin-bottom: 20px; }
+.timer { background: #ff7675; color: white; padding: 5px 15px; border-radius: 20px; }
+.question-box { background: white; padding: 30px; border-radius: 15px; min-height: 200px; }
+.option-btn { display: block; width: 100%; padding: 15px; margin-top: 10px; border: 2px solid #eee; background: white; border-radius: 10px; cursor: pointer; text-align: left; }
+.option-btn:hover { background: #f1f2f6; border-color: var(--primary); }
+.option-btn.selected { background: var(--primary); color: white; border-color: var(--primary); }
+.hidden { display: none; }
+.result-box { text-align: center; background: white; padding: 40px; border-radius: 15px; }
+.score-big { font-size: 4rem; color: var(--primary); font-weight: bold; margin: 20px 0; }
+.btn-start { background: var(--primary); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; margin-top: 10px; }

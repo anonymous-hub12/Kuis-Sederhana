@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizApp - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .hero { background: linear-gradient(135deg, #4a69bd, #6a89cc); color: white; text-align: center; padding: 50px 20px; border-radius: 0 0 30px 30px; margin-bottom: 30px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; }
+        .icon { font-size: 3rem; display: block; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">QuizApp</div>
+        <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="nilai/nilai.html">Nilai</a></li>
+            <li><a href="profile/profile.html">Profile</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Selamat Datang!</h1>
+        <p>Pilih kategori dan uji wawasanmu.</p>
+    </header>
+
+    <main class="container grid">
+        <div class="card">
+            <span class="icon">📐</span>
+            <h3>Matematika</h3>
+            <p>Logika & Hitungan.</p>
+            <br>
+            <a href="quiz/quiz.html?kategori=math" class="btn-start" data-cat="math">Mulai</a>
+        </div>
+        <div class="card">
+            <span class="icon">🏀</span>
+            <h3>Basket</h3>
+            <p>Ini kuis tentang olahraga basket</p>
+            <br>
+            <a href="quiz/quiz.html?kategori=Basket" class="btn-start" data-cat="Basket">Mulai</a>
+        </div>
+        <div class="card">
+            <span class="icon">🥽</span>
+            <h3>Renang</h3>
+            <p>Ini membahas tentang renang </p>
+            <br>
+            <a href="quiz/quiz.html?kategori=Renang" class="btn-start" data-cat="Renang">Mulai</a>
+        </div>
+    </main>
+
+    <button onclick="resetData()" style="position: fixed; bottom: 20px; right: 20px; background: red; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; box-shadow: 0 2px 10px rgba(0,0,0,0.3);">
+        🔄 Reset (Dev Mode)
+    </button>
+
+    <script src="script.js"></script>
+    <script>
+        // 1. Kunci Kuis yang sudah selesai
+        document.addEventListener("DOMContentLoaded", () => {
+            const categories = ['math', 'Basket', 'Renang'];
+            categories.forEach(cat => {
+                if(localStorage.getItem('score_' + cat)) {
+                    const btn = document.querySelector(`.btn-start[data-cat="${cat}"]`);
+                    if(btn) {
+                        btn.innerText = "Sudah Dikerjakan";
+                        btn.classList.add("disabled");
+                        btn.href = "javascript:void(0)";
+                    }
+                }
+            });
+        });
+
+        // 2. Fungsi Reset Data (Dev Mode)
+        function resetData() {
+            if(confirm("Hapus semua riwayat nilai dan ulang dari awal?")) {
+                localStorage.clear();
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+</html>
